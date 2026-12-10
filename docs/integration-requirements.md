@@ -1,99 +1,112 @@
+# AQMS - Kebutuhan Integrasi
 
-# AQMS - Integration Requirements
-
-## 1. General Requirements
+## 1. Kebutuhan Umum
 
 Sistem integrasi harus mampu:
 - Menghubungkan AI 1, AI 2, dan Telegram Bot.
 - Mengatur pertukaran data antar modul.
-- Memastikan format data konsisten.
-- Menangani kegagalan komunikasi.
-- Menyediakan mekanisme logging untuk kebutuhan debugging.
+- Memastikan format data tetap konsisten.
+- Menangani kegagalan komunikasi antar modul.
+- Menyediakan mekanisme pencatatan aktivitas (logging) untuk kebutuhan debugging.
 
-## 2. AI 1 Integration
+## 2. Integrasi AI 1
 
 PIC: Farhan dan Panji
 
-| Requirement | Status |
+| Kebutuhan | Status |
 |---|---|
-| Programming language | Pending |
-| Framework | Pending |
-| Input data | Pending |
-| Output data | Pending |
-| REST API availability | Pending |
-| API endpoints | Pending |
-| JSON response format | Pending |
-| Database requirement | Pending |
-| Analysis execution method | Pending |
-| Communication with Bot | Pending |
+| Bahasa pemrograman | Menunggu konfirmasi |
+| Framework | Menunggu konfirmasi |
+| Data masukan (Input) | Menunggu konfirmasi |
+| Data keluaran (Output) | Menunggu konfirmasi |
+| Ketersediaan REST API | Menunggu konfirmasi |
+| Endpoint API | Menunggu konfirmasi |
+| Format respons JSON | Menunggu konfirmasi |
+| Kebutuhan database | Menunggu konfirmasi |
+| Metode pelaksanaan analisis | Menunggu konfirmasi |
+| Komunikasi dengan Telegram Bot | Menunggu konfirmasi |
 
-## 3. AI 2 Integration
+## 3. Integrasi AI 2
 
 PIC: Dimas dan Gheiza
 
-| Requirement | Status |
+| Kebutuhan | Status |
 |---|---|
-| Programming language | Python |
-| Framework | Pending |
-| Input data | Pending |
-| Output data | Pending |
-| REST API availability | Pending |
-| API endpoints | Pending |
-| JSON response format | Pending |
-| Database requirement | Pending |
-| Detection execution method | Pending |
-| Anomaly notification mechanism | Pending |
+| Bahasa pemrograman | Terkonfirmasi: Python |
+| Framework | Terkonfirmasi: Flask |
+| Data masukan (Input) | Menunggu konfirmasi |
+| Data keluaran (Output) | Terkonfirmasi: Hasil deteksi anomali (format JSON sementara) |
+| Ketersediaan REST API | Direncanakan |
+| Endpoint API | Diusulkan |
+| Format respons JSON | Tersedia (contoh sementara) |
+| Kebutuhan database | Menunggu keputusan |
+| Metode pelaksanaan deteksi | Diusulkan: Permintaan otomatis ketika data sensor baru tersedia |
+| Mekanisme notifikasi anomali | Menunggu koordinasi dengan tim Integrasi dan Telegram Bot |
 
-Known algorithm:
+### Algoritma yang Digunakan
+
 - Isolation Forest
 - Rule-Based Detection
 
-Known libraries:
+### Library yang Digunakan
+
 - pandas
 - numpy
 - scikit-learn
 - matplotlib
 - joblib
 
-## 4. Telegram Bot Integration
+### Rencana Endpoint API
 
-PIC: Galang
+- `GET /api/health` — Memeriksa status layanan AI 2.
+- `POST /api/detect` — Menerima data sensor dan menjalankan proses deteksi anomali.
+- `GET /api/model-info` — Mengambil informasi model AI.
 
-| Requirement | Status |
-|---|---|
-| Programming language | Pending |
-| Framework | Pending |
-| AQMS data source | Pending |
-| AI 1 communication | Pending |
-| AI 2 communication | Pending |
-| API availability | Pending |
-| Database requirement | Pending |
-| Anomaly notification mechanism | Pending |
+### Contoh Sementara Respons JSON
 
-Required features:
-- Live Monitoring
-- View Anomaly
-- Analisis Parameter
-- Report 10 menit terakhir
-- Report 1 jam terakhir
-- Uptime Device
+```json
+{
+  "status": "success",
+  "data": {
+    "session_id": 52,
+    "suhu": 30.5,
+    "kelembaban": 65,
+    "pm10": 120,
+    "pm25": 55,
+    "barometer": 705,
+    "kategori_hybrid": "Anomali",
+    "severity_score": 25.5,
+    "severity_level": "Sedang",
+    "metode_deteksi": "Rule-Based + AI"
+  }
+}
+```
 
-## 5. Integration Layer Requirements
+### Catatan Tambahan
+
+- Data sensor saat ini disimpan di MySQL melalui backend sistem monitoring.
+- Hasil deteksi dan evaluasi AI saat ini disimpan dalam file CSV di folder `outputs`.
+- Penyimpanan hasil deteksi AI ke MySQL masih dalam tahap pembahasan.
+- Nama field JSON dan struktur respons akhir harus disepakati bersama tim Integrasi.
+- Mekanisme pengiriman notifikasi Telegram harus dikoordinasikan dengan tim Telegram Bot (Galang).
+
+## 4. Kebutuhan Integration Layer
 
 PIC: Choki
 
-| Requirement | Status |
+| Kebutuhan | Status |
 |---|---|
-| API communication method | Pending |
-| Data exchange format | Pending |
-| Centralized database | Undecided |
-| Error handling | To be designed |
-| Logging | To be designed |
-| Authentication | Pending |
-| Integration testing | Planned |
+| Metode komunikasi API | Menunggu keputusan |
+| Format pertukaran data | Menunggu keputusan |
+| Database terpusat | Belum diputuskan |
+| Penanganan kesalahan komunikasi | Akan dirancang |
+| Pencatatan aktivitas (Logging) | Akan dirancang |
+| Autentikasi | Menunggu keputusan |
+| Pengujian integrasi | Direncanakan |
 
-## 6. Notes
+## 5. Catatan
 
-All pending requirements will be updated after technical discussions with each development team.
-
-No final integration architecture or API contract has been established yet.
+1. Seluruh kebutuhan yang masih berstatus menunggu konfirmasi akan diperbarui setelah diskusi teknis dengan masing-masing tim.
+2. Informasi yang sudah tersedia akan diperbarui sesuai perkembangan implementasi.
+3. Status usulan tidak berarti fitur atau mekanisme tersebut sudah selesai diimplementasikan.
+4. Arsitektur integrasi dan kontrak API akhir belum ditetapkan dan masih memerlukan kesepakatan seluruh tim.
