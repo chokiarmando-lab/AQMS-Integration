@@ -11,7 +11,7 @@ class AI2Client:
     def __init__(self):
         self.base_url = os.getenv(
             "AI2_BASE_URL",
-            "http://127.0.0.1:5001"
+            "http://127.0.0.1:5000"
         ).rstrip("/")
 
         self.timeout = 10
@@ -34,7 +34,9 @@ class AI2Client:
             raise Exception("AI 2 request timeout")
 
         except requests.exceptions.ConnectionError:
-            raise Exception("Tidak dapat terhubung ke layanan AI 2")
+            raise Exception(
+                "Tidak dapat terhubung ke layanan AI 2"
+            )
 
         except requests.exceptions.HTTPError as error:
             raise Exception(
@@ -42,26 +44,19 @@ class AI2Client:
             )
 
         except requests.exceptions.JSONDecodeError:
-            raise Exception("Respons AI 2 bukan format JSON yang valid")
+            raise Exception(
+                "Respons AI 2 bukan format JSON yang valid"
+            )
 
         except requests.exceptions.RequestException as error:
             raise Exception(f"AI 2 request failed: {error}")
 
     def health_check(self):
-        return self._send_request(
-            "GET",
-            "/api/health"
-        )
+        return self._send_request("GET", "/")
 
     def detect_anomaly(self, sensor_data):
         return self._send_request(
             "POST",
-            "/api/detect",
+            "/predict",
             payload=sensor_data
-        )
-
-    def get_model_info(self):
-        return self._send_request(
-            "GET",
-            "/api/model-info"
         )
